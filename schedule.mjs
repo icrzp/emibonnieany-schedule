@@ -1,2 +1,0 @@
-import {snapshot} from '../lib/snapshot.mjs';
-export default async function handler(req,res){if(req.method!=='GET'){res.status(405).end();return;}try{const data=await snapshot();res.setHeader('Cache-Control','public, max-age=0, must-revalidate');res.setHeader('Vercel-CDN-Cache-Control','public, s-maxage=30, stale-while-revalidate=60');res.status(200).json(data);}catch(e){res.setHeader('Cache-Control','no-store');res.status(503).json({error:'Schedule temporarily unavailable'});}}
